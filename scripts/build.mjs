@@ -7,7 +7,7 @@ import { SITE_URL } from "../src/site.js";
 import { formatChartDiameter, parseTireSize } from "../src/tire-math.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const tests = spawnSync(process.execPath, ["--test", "src/tire-math.test.js"], { cwd: root, stdio: "inherit" });
+const tests = spawnSync(process.execPath, ["--test", "src/tire-math.test.js", "src/catalog.test.js"], { cwd: root, stdio: "inherit" });
 if (tests.status !== 0) process.exit(tests.status ?? 1);
 
 const charts = renderCharts();
@@ -17,15 +17,16 @@ if (!html.includes("<!-- CHARTS:START -->") || !html.includes("<!-- CHARTS:END -
   throw new Error("Chart markers missing from index.html");
 }
 html = html.replace(/<!-- CHARTS:START -->[\s\S]*?<!-- CHARTS:END -->/, `<!-- CHARTS:START -->\n${charts}\n    <!-- CHARTS:END -->`);
-html = html.replaceAll("__SITE_URL__", SITE_URL.replace(/\/$/, ""));
 writeFileSync(htmlPath, html);
+const base = SITE_URL.replace(/\/$/, "");
+const stamped = html.replaceAll("__SITE_URL__", base);
 
 const dist = join(root, "dist");
 mkdirSync(dist, { recursive: true });
 mkdirSync(join(dist, "css"), { recursive: true });
 mkdirSync(join(dist, "js"), { recursive: true });
 mkdirSync(join(dist, "src"), { recursive: true });
-writeFileSync(join(dist, "index.html"), html);
+writeFileSync(join(dist, "index.html"), stamped);
 copyFileSync(join(root, "css/styles.css"), join(dist, "css/styles.css"));
 copyFileSync(join(root, "js/app.js"), join(dist, "js/app.js"));
 copyFileSync(join(root, "src/tire-math.js"), join(dist, "src/tire-math.js"));
@@ -36,6 +37,8 @@ for (const file of ["ads.txt", "robots.txt", "favicon.svg", "sitemap.xml"]) {
 }
 writeFileSync(join(dist, "sitemap.xml"), sitemap(SITE_URL));
 writeFileSync(join(root, "public/sitemap.xml"), sitemap(SITE_URL));
+writeFileSync(join(dist, "robots.txt"), robots(SITE_URL));
+writeFileSync(join(root, "public/robots.txt"), robots(SITE_URL));
 console.log("Built dist/ and refreshed charts.");
 
 function renderCharts() {
@@ -65,16 +68,14 @@ function renderCharts() {
     const hits = parsed
       .filter((tire) => tire.diameterIn >= band.min && tire.diameterIn < band.max)
       .sort((a, b) => a.diameterIn - b.diameterIn || a.display.localeCompare(b.display));
+    if (!hits.length) return "";
     const items = hits.map((tire) => {
       const href = `./?size=${encodeURIComponent(tire.display)}#calculator`;
       return `<li><a href="${href}">${escapeHtml(tire.display)}<span>${formatChartDiameter(tire.diameterIn)}</span></a></li>`;
     });
-    const body = items.length
-      ? `<ul class="chart-list">${items.join("")}</ul>`
-      : `<p class="note">No catalog size lands in this band.</p>`;
     return `<section class="chart-block" id="diameter-${band.label}" aria-labelledby="diameter-label-${band.label}">
       <h3 class="rim-head" id="diameter-label-${band.label}">About ${band.label}" overall</h3>
-      ${body}
+      <ul class="chart-list">${items.join("")}</ul>
     </section>`;
   }).join("\n");
 
@@ -95,6 +96,11 @@ function renderCharts() {
       <p>These groups collect catalog sizes whose calculated overall diameter falls near 28, 29, 30, 31, 32, 33, 34, 35, or 37 inches. A 265/70R17 is 31.6 inches and sits with the 31 inch group. A 33x12.50R15 is exactly 33 inches.</p>
       ${diameterBlocks}
     </section>`;
+}
+
+function robots(siteUrl) {
+  const base = siteUrl.replace(/\/$/, "");
+  return `User-agent: *\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n`;
 }
 
 function sitemap(siteUrl) {
