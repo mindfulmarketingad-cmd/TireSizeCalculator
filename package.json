@@ -1,0 +1,9 @@
+{
+  "name": "tire-size-calculator",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test src/tire-math.test.js src/catalog.test.js",
+    "build": "node scripts/build.mjs"
+  }
+}

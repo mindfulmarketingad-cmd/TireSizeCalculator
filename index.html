@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tire Size Calculator — Diameter, Sidewall, Width and Comparison</title>
+  <meta name="description" content="Free tire size calculator: enter any metric or standard tire size to get diameter, sidewall height, width, circumference and revs per mile, then compare two sizes visually.">
+  <meta name="author" content="David F.">
+  <link rel="canonical" href="__SITE_URL__/">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tire Size Calculator — Diameter, Sidewall, Width and Comparison">
+  <meta property="og:description" content="Free tire size calculator: enter any metric or standard tire size to get diameter, sidewall height, width, circumference and revs per mile, then compare two sizes visually.">
+  <meta property="og:url" content="__SITE_URL__/">
+  <meta property="og:site_name" content="Tire Size Calculator">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Tire Size Calculator — Diameter, Sidewall, Width and Comparison">
+  <meta name="twitter:description" content="Free tire size calculator: enter any metric or standard tire size to get diameter, sidewall height, width, circumference and revs per mile, then compare two sizes visually.">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Tire Size Calculator",
+    "url": "__SITE_URL__/",
+    "description": "Free tire size calculator: enter any metric or standard tire size to get diameter, sidewall height, width, circumference and revs per mile, then compare two sizes visually.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "name": "David F." },
+    "publisher": { "@type": "Organization", "name": "TireSizeCalculator", "url": "__SITE_URL__/" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I calculate tire diameter?",
+        "acceptedAnswer": { "@type": "Answer", "text": "For a metric size, overall diameter in inches equals the rim diameter plus two sidewalls. Sidewall height in millimetres is width times aspect ratio divided by 100, then converted with 25.4 millimetres per inch. A 265/70R17 has a 185.5 mm sidewall and a 31.6 inch overall diameter." }
+      },
+      {
+        "@type": "Question",
+        "name": "What does a size like 265/70R17 mean?",
+        "acceptedAnswer": { "@type": "Answer", "text": "265 is the section width in millimetres, 70 means the sidewall is 70 percent of that width, R means radial, and 17 is the rim diameter in inches." }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I read a flotation size such as 33x12.50R15?",
+        "acceptedAnswer": { "@type": "Answer", "text": "33 is the overall diameter in inches, 12.50 is the section width in inches, R means radial, and 15 is the rim diameter in inches. The sidewall is half of 33 minus 15, which is 9 inches." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does a P or LT prefix change the diameter?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. P225/65R17 and 225/65R17 calculate to the same diameter. LT marks a light-truck carcass and load rating, not a different size. Still match the load index and do not mix LT and passenger tires on the same axle." }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does a new tire size change the speedometer?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Actual speed equals indicated speed times the new diameter divided by the original diameter. A taller tire makes the car go faster than the speedometer shows. At an indicated 60 mph, a 3 percent taller tire is traveling about 61.8 mph." }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the 3 percent tire diameter rule?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Shops often suggest keeping a replacement within about 3 percent of the original overall diameter so speedometer error and clearance stay small. It is a guideline, not a promise that the tire will fit or carry the same load." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#calculator">Skip to calculator</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="./">Tire Size Calculator<small>Free diameter and comparison tool</small></a>
+    </div>
+  </header>
+  <main class="page">
+    <div class="hero">
+      <h1>Tire Size Calculator</h1>
+      <p class="answer">Enter your tire dimensions below to calculate overall diameter, sidewall height, and circumference, and compare different sizes visually.</p>
+    </div>
+
+    <form id="calc-form" class="card" action="./" method="get">
+      <div id="calculator" class="tabs" role="tablist" aria-label="Calculator mode">
+        <button type="button" id="tab-calc" role="tab" aria-controls="panel-calc" aria-selected="true">Calculator</button>
+        <button type="button" id="tab-compare" role="tab" aria-controls="panel-compare" aria-selected="false" tabindex="-1">Compare</button>
+      </div>
+
+      <div id="size-panels">
+      <div id="panel-calc" role="tabpanel" aria-labelledby="tab-calc">
+        <fieldset>
+          <legend class="group-title">Current size</legend>
+          <label for="size">Tire size</label>
+          <input id="size" name="size" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="265/70R17" aria-describedby="size-hint">
+          <p id="size-hint" class="hint">Examples: 265/70R17, P225/65R17, LT265/75R16, 33x12.50R15</p>
+          <div class="field-row three">
+            <div>
+              <label for="width">Width (mm)</label>
+              <select id="width" name="width"></select>
+            </div>
+            <div>
+              <label for="aspect">Aspect ratio</label>
+              <select id="aspect" name="aspect"></select>
+            </div>
+            <div>
+              <label for="rim">Rim diameter</label>
+              <select id="rim" name="rim"></select>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <div id="panel-compare" class="panel" role="tabpanel" aria-labelledby="tab-compare" hidden>
+        <fieldset>
+          <legend class="group-title">New size</legend>
+          <label for="new-size">New tire size</label>
+          <input id="new-size" name="new" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="275/70R17">
+          <div class="field-row three">
+            <div>
+              <label for="new-width">Width (mm)</label>
+              <select id="new-width"></select>
+            </div>
+            <div>
+              <label for="new-aspect">Aspect ratio</label>
+              <select id="new-aspect"></select>
+            </div>
+            <div>
+              <label for="new-rim">Rim diameter</label>
+              <select id="new-rim"></select>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+      </div>
+
+      <button class="calculate" type="submit">Calculate</button>
+      <div id="results" class="results" aria-live="polite"></div>
+      <div id="visual" class="visual"></div>
+      <div class="shop-slot" data-affiliate-slot="shop-this-size">
+        <p class="eyebrow">Affiliate placeholder</p>
+        <button type="button" id="shop-label" disabled>Shop this size</button>
+        <p>No retailer link yet. This slot is reserved for a future “shop this size” button.</p>
+      </div>
+    </form>
+
+    <div id="quick-sizes" class="quick" aria-label="Popular tire sizes"></div>
+    <nav class="quick" aria-label="On this page">
+      <a href="#how-to-read">How to read a tire size</a>
+      <a href="#what-the-numbers-mean">What the numbers mean</a>
+      <a href="#how-to-use">How to use this calculator</a>
+      <a href="#plus-sizing">Plus-sizing</a>
+      <a href="#three-percent">The 3% rule</a>
+      <a href="#charts-by-wheel">Charts by wheel size</a>
+      <a href="#charts-by-diameter">Charts by diameter</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="ad-slot" data-ad-slot="after-calculator">Advertisement</div>
+
+    <article class="prose">
+      <section id="how-to-read">
+        <h2>How to read a tire size</h2>
+        <p>A passenger-car size such as <strong>225/65R17</strong> is three measurements and a construction letter. The first number is the section width in millimetres, the second is the sidewall height as a percentage of that width, <strong>R</strong> means radial construction, and the last number is the rim diameter in inches. This calculator turns that code into overall diameter, sidewall height, width, circumference, and revolutions per mile.</p>
+
+        <h3>P-metric sizes</h3>
+        <p><strong>P225/65R17</strong> is a P-metric passenger tire. The <strong>P</strong> tells you the tire was designed to the passenger load formula used in the United States. It does not change the geometry: P225/65R17 and 225/65R17 calculate to the same 28.5 inch overall diameter. What does change is the load table. A Euro-metric tire (no P) of the same printed size is often rated to carry more weight at a higher pressure. Match the load index on the sidewall, not just the three numbers, when you replace a tire.</p>
+
+        <h3>LT, light truck sizes</h3>
+        <p><strong>LT265/75R16</strong> uses the same width, aspect ratio, and rim reading as 265/75R16, so the calculated diameter is identical: 31.6 inches. The <strong>LT</strong> marks a light-truck carcass, usually with a higher load range (C, D, or E) and a stiffer sidewall. Do not mix LT and passenger tires on the same axle. The pressure molded on the door placard is for the original tire type; an LT tire often needs a different pressure to carry the same load.</p>
+
+        <h3>Flotation sizes such as 33x12.50R15</h3>
+        <p>Off-road sizes flip the order. <strong>33x12.50R15</strong> means a 33 inch overall diameter, a 12.50 inch section width, radial construction, and a 15 inch rim. The sidewall is whatever is left after the rim is subtracted: (33 − 15) / 2 = 9 inches. There is no aspect ratio to type in. A metric equivalent is only a rough neighbour. A 285/75R16, for example, is about 32.8 inches tall, close to a 33 but not the same tire.</p>
+      </section>
+
+      <section id="what-the-numbers-mean">
+        <h2>What each number means</h2>
+        <p>For a metric size the overall diameter in inches is:</p>
+        <p><strong>rim + 2 × (width × aspect ÷ 100) ÷ 25.4</strong></p>
+        <p>Take 265/70R17. The sidewall is 265 × 0.70 = 185.5 mm, which is 185.5 ÷ 25.4 = 7.30 inches. Add the rim and both sidewalls: 17 + 7.30 + 7.30 = 31.61 inches. The section width is the first number, 265 mm (10.43 inches). Circumference is π × diameter, about 99.3 inches, so the tire turns about 638 times in a mile.</p>
+        <p>Those are nominal sizes from the printed code. A mounted tire is a little taller or shorter depending on the brand, the rim width, and how much the tread has worn. Use the calculator to compare codes, then check the manufacturer’s spec sheet before you order.</p>
+        <p>Two more characters sit after the size on a real sidewall and are not part of this math. The load index (a number such as 112) is how much weight one tire can carry. The speed symbol (a letter such as T, H, or V) is the speed the tire is rated for. A shorter sidewall can drop the load index even when the diameter looks acceptable.</p>
+      </section>
+
+      <section id="how-to-use">
+        <h2>How to use this calculator</h2>
+        <ol>
+          <li>On the Calculator tab, type a size or pick width, aspect ratio, and rim. Results update as you type.</li>
+          <li>Read overall diameter, sidewall height, section width, circumference, and revolutions per mile and per kilometre. Each length is shown in inches and millimetres.</li>
+          <li>Open Compare and enter the tire you have next to the tire you are considering. The table shows the difference in each value and as a percent.</li>
+          <li>The drawing is a side view to scale. The blue dimension is overall diameter, the green mark is sidewall height, and the inner circle is the rim.</li>
+          <li>The speed line answers a specific question: when the speedometer reads 60 mph, what is the actual speed on the new tire.</li>
+        </ol>
+        <p>Chart rows below are the same formula. Select a size and the calculator opens with that size filled in.</p>
+      </section>
+
+      <div class="ad-slot" data-ad-slot="mid-article">Advertisement</div>
+
+      <section id="plus-sizing">
+        <h2>How plus-sizing affects the speedometer and gearing</h2>
+        <p>Plus-sizing means a larger rim with a lower aspect ratio, chosen so the overall diameter barely changes. A 225/65R17 is 28.5 inches tall. A 225/55R18, a common plus-one, calculates to 27.7 inches. That is about 2.7 percent shorter, still inside the usual 3 percent band, but the speedometer and the gearing both move.</p>
+        <p>The speedometer is calibrated for the original diameter. It counts wheel revolutions and assumes each one covers the original circumference. Fit a taller tire and the car travels farther per revolution than the speedometer expects, so the car is going faster than the dial says. Fit a shorter tire and the car is going slower than the dial says.</p>
+        <p>On the Compare tab this is the “actual speed at 60 mph” line. Going from 265/70R17 (31.6 in) to 275/70R17 (32.2 in) is a 1.7 percent increase. At an indicated 60 mph the actual speed is about 61.0 mph. Stepping up again to 285/70R17 (32.7 in) is about 3.5 percent taller, and an indicated 60 mph is about 62.1 mph actual.</p>
+        <p>Gearing moves by the same percentage. A taller tire is like a numerically lower axle ratio: engine rpm at a given road speed drops by about the diameter change. Three percent taller is about three percent fewer rpm in top gear, and a small loss of pulling power in the lower gears. A shorter tire does the opposite. It raises rpm, makes the gearing feel shorter, and can make the speedometer read high.</p>
+        <p>Diameter is only half of fitment. A wider tire can rub the control arm, the fender liner, or the sway bar even when the height is fine. After a lift, people often want more height on purpose. That is a real change of gearing and speedometer accuracy, not a plus-size swap, so run the comparison before you buy the set.</p>
+      </section>
+
+      <section id="three-percent">
+        <h2>The plus or minus 3 percent rule</h2>
+        <p>A rule of thumb quoted by tire shops is to keep the new overall diameter within about 3 percent of the original. Inside that band, the speedometer error stays under roughly 2 mph at 60 mph, antilock brakes and stability control still see a similar wheel speed, and the tire usually fits the wheel well the original one used.</p>
+        <p>The calculator flags a comparison in green when the absolute diameter change is 3 percent or less, and in amber when it is not. The flag is a screening tool, not a guarantee of clearance or load capacity. A tire can be inside 3 percent and still be too wide, too heavy a load range, or the wrong speed rating. A tire can be outside 3 percent and still be what you want after a lift, as long as you accept the speedometer and gearing change and confirm nothing rubs at full lock and full compression.</p>
+        <p>Worked example from 265/70R17:</p>
+        <ul>
+          <li>275/70R17 is 32.2 inches, about <strong>+1.7%</strong>. The page marks this inside the guideline.</li>
+          <li>285/70R17 is 32.7 inches, about <strong>+3.5%</strong>. The page marks this outside the guideline.</li>
+          <li>33x12.50R15 is 33 inches tall on a smaller rim. Compared with a 31.6 inch tire that is about <strong>+4.4%</strong>, and it will not fit a 17 inch wheel anyway. Rim diameter has to match the wheel you already have, unless you are changing wheels too.</li>
+        </ul>
+      </section>
+    </article>
+
+    <!-- CHARTS:START -->
+<section id="charts-by-wheel">
+      <h2>Tire size charts by wheel size</h2>
+      <p>Each diameter is calculated with the same formula as the calculator. Choose a size to open it above.</p>
+      <div class="wheel-jump">
+        <label for="wheel-jump">Jump to a wheel size</label>
+        <select id="wheel-jump">
+          <option value="">Choose a rim</option>
+          <option value="#rim-13">13 inch rims</option><option value="#rim-14">14 inch rims</option><option value="#rim-15">15 inch rims</option><option value="#rim-16">16 inch rims</option><option value="#rim-17">17 inch rims</option><option value="#rim-18">18 inch rims</option><option value="#rim-19">19 inch rims</option><option value="#rim-20">20 inch rims</option><option value="#rim-21">21 inch rims</option><option value="#rim-22">22 inch rims</option><option value="#rim-22-5">22.5 inch commercial</option><option value="#rim-23">23 inch rims</option><option value="#rim-24">24 inch rims</option>
+        </select>
+      </div>
+      <section class="chart-block" id="rim-13" aria-labelledby="rim-label-13">
+      <h3 class="rim-head" id="rim-label-13">13" rims</h3>
+      <ul class="chart-list"><li><a href="./?size=155%2F80R13#calculator">155/80R13<span>22.8"</span></a></li><li><a href="./?size=165%2F80R13#calculator">165/80R13<span>23.4"</span></a></li><li><a href="./?size=175%2F70R13#calculator">175/70R13<span>22.6"</span></a></li><li><a href="./?size=175%2F80R13#calculator">175/80R13<span>24.0"</span></a></li><li><a href="./?size=185%2F60R13#calculator">185/60R13<span>21.7"</span></a></li><li><a href="./?size=185%2F70R13#calculator">185/70R13<span>23.2"</span></a></li></ul>
+    </section>
+<section class="chart-block" id="rim-14" aria-labelledby="rim-label-14">
+      <h3 class="rim-head" id="rim-label-14">14" rims</h3>
+      <ul class="chart-list"><li><a href="./?size=175%2F65R14#calculator">175/65R14<span>23.0"</span></a></li><li><a href="./?size=185%2F60R14#calculator">185/60R14<span>22.7"</span></a></li><li><a href="./?size=185%2F65R14#calculator">185/65R14<span>23.5"</span></a></li><li><a href="./?size=195%2F60R14#calculator">195/60R14<span>23.2"</span></a></li><li><a href="./?size=195%2F70R14#calculator">195/70R14<span>24.7"</span></a></li><li><a href="./?size=205%2F60R14#calculator">205/60R14<span>23.7"</span></a></li><li><a href="./?size=205%2F70R14#calculator">205/70R14<span>25.3"</span></a></li></ul>
+    </section>
+<section class="chart-block" id="rim-15" aria-labelledby="rim-label-15">
+      <h3 class="rim-head" id="rim-label-15">15" rims</h3>
+      <ul class="chart-list"><li><a href="./?size=185%2F60R15#calculator">185/60R15<span>23.7"</span></a></li><li><a href="./?size=185%2F65R15#calculator">185/65R15<span>24.5"</span></a></li><li><a href="./?size=195%2F60R15#calculator">195/60R15<span>24.2"</span></a></li><li><a href="./?size=195%2F65R15#calculator">195/65R15<span>25.0"</span></a></li><li><a href="./?size=205%2F60R15#calculator">205/60R15<span>24.7"</span></a></li><li><a href="./?size=205%2F65R15#calculator">205/65R15<span>25.5"</span></a></li><li><a href="./?size=205%2F70R15#calculator">205/70R15<span>26.3"</span></a></li><li><a href="./?size=215%2F70R15#calculator">215/70R15<span>26.9"</span></a></li><li><a href="./?size=215%2F75R15#calculator">215/75R15<span>27.7"</span></a></li><li><a href="./?size=225%2F70R15#calculator">225/70R15<span>27.4"</span></a></li><li><a href="./?size=235%2F75R15#calculator">235/75R15<span>28.9"</span></a></li><li><a href="./?size=30x9.50R15#calculator">30x9.50R15<span>30.0"</span></a></li><li><a href="./?size=31x10.50R15#calculator">31x10.50R15<span>31.0"</span></a></li><li><a href="./?size=32x11.50R15#calculator">32x11.50R15<span>32.0"</span></a></li><li><a href="./?size=33x12.50R15#calculator">33x12.50R15<span>33.0"</span></a></li></ul>
+    </section>
+<section class="chart-block" id="rim-16" aria-labelledby="rim-label-16">
+      <h3 class="rim-head" id="rim-label-16">16" rims</h3>
+      <ul class="chart-list"><li><a href="./?size=205%2F55R16#calculator">205/55R16<span>24.9"</span></a></li><li><a href="./?size=205%2F60R16#calculator">205/60R16<span>25.7"</span></a></li><li><a href="./?size=215%2F55R16#calculator">215/55R16<span>25.3"</span></a></li><li><a href="./?size=215%2F60R16#calculator">215/60R16<span>26.2"</span></a></li><li><a href="./?size=215%2F65R16#calculator">215/65R16<span>27.0"</span></a></li><li><a href="./?size=225%2F60R16#calculator">225/60R16<span>26.6"</span></a></li><li><a href="./?size=225%2F70R16#calculator">225/70R16<span>28.4"</span></a></li><li><a href="./?size=225%2F75R16#calculator">225/75R16<span>29.3"</span></a></li><li><a href="./?size=235%2F70R16#calculator">235/70R16<span>29.0"</span></a></li><li><a href="./?size=245%2F70R16#calculator">245/70R16<span>29.5"</span></a></li><li><a href="./?size=245%2F75R16#calculator">245/75R16<span>30.5"</span></a></li><li><a href="./?size=265%2F70R16#calculator">265/70R16<span>30.6"</span></a></li><li><a href="./?size=265%2F75R16#calculator">265/75R16<span>31.6"</span></a></li><li><a href="./?size=285%2F75R16#calculator">285/75R16<span>32.8"</span></a></li></ul>
+    </section>
+<section class="chart-block" id="rim-17" aria-labelledby="rim-label-17">
+      <h3 class="rim-head" id="rim-label-17">17" rims</h3>
+      <ul class="chart-list"><li><a href="./?size=205%2F50R17#calculator">205/50R17<span>25.1"</span></a></li><li><a href="./?size=215%2F45R17#calculator">215/45R17<span>24.6"</span></a></li><li><a href="./?size=215%2F50R17#calculator">215/50R17<span>25.5"</span></a></li><li><a href="./?size=215%2F55R17#calculator">215/55R17<span>26.3"</span></a></li><li><a href="./?size=215%2F60R17#calculator">215/60R17<span>27.2"</span></a></li><li><a href="./?size=225%2F45R17#calculator">225/45R17<span>25.0"</span></a></li><li><a href="./?size=225%2F50R17#calculator">225/50R17<span>25.9"</span></a></li><li><a href="./?size=225%2F55R17#calculator">225/55R17<span>26.7"</span></a></li><li><a href="./?size=225%2F60R17#calculator">225/60R17<span>27.6"</span></a></li><li><a href="./?size=225%2F65R17#calculator">225/65R17<span>28.5"</span></a></li><li><a href="./?size=235%2F55R17#calculator">235/55R17<span>27.2"</span></a></li><li><a href="./?size=235%2F60R17#calculator">235/60R17<span>28.1"</span></a></li><li><a href="./?size=235%2F65R17#calculator">235/65R17<span>29.0"</span></a></li><li><a href="./?size=245%2F65R17#calculator">245/65R17<span>29.5"</span></a></li><li><a href="./?size=245%2F70R17#calculator">245/70R17<span>30.5"</span></a></li><li><a href="./?size=255%2F65R17#calculator">255/65R17<span>30.1"</span></a></li><li><a href="./?size=265%2F65R17#calculator">265/65R17<span>30.6"</span></a></li><li><a href="./?size=265%2F70R17#calculator">265/70R17<span>31.6"</span></a></li><li><a href="./?size=275%2F65R17#calculator">275/65R17<span>31.1"</span></a></li><li><a href="./?size=275%2F70R17#calculator">275/70R17<span>32.2"</span></a></li><li><a href="./?size=285%2F70R17#calculator">285/70R17<span>32.7"</span></a></li><li><a href="./?size=34x10.50R17#calculator">34x10.50R17<span>34.0"</span></a></li></ul>
+    </section>
+<section class="chart-block" id="rim-18" aria-labelledby="rim-label-18">
+      <h3 class="rim-head" id="rim-label-18">18" rims</h3>
+      <ul class="chart-list"><li><a href="./?size=225%2F40R18#calculator">225/40R18<span>25.1"</span></a></li><li><a href="./?size=225%2F45R18#calculator">225/45R18<span>26.0"</span></a></li><li><a href="./?size=225%2F50R18#calculator">225/50R18<span>26.9"</span></a></li><li><a href="./?size=225%2F55R18#calculator">225/55R18<span>27.7"</span></a></li><li><a href="./?size=225%2F60R18#calculator">225/60R18<span>28.6"</span></a></li><li><a href="./?size=235%2F45R18#calculator">235/45R18<span>26.3"</span></a></li><li><a href="./?size=235%2F50R18#calculator">235/50R18<span>27.3"</span></a></li><li><a href="./?size=235%2F55R18#calculator">235/55R18<span>28.2"</span></a></li><li><a href="./?size=235%2F60R18#calculator">235/60R18<span>29.1"</span></a></li><li><a href="./?size=245%2F45R18#calculator">245/45R18<span>26.7"</span></a></li><li><a href="./?size=245%2F60R18#calculator">245/60R18<span>29.6"</span></a></li><li><a href="./?size=255%2F55R18#calculator">255/55R18<span>29.0"</span></a></li><li><a href="./?size=265%2F60R18#calculator">265/60R18<span>30.5"</span></a></li><li><a href="./?size=265%2F65R18#calculator">265/65R18<span>31.6"</span></a></li><li><a href="./?size=275%2F60R18#calculator">275/60R18<span>31.0"</span></a></li><li><a href="./?size=275%2F65R18#calculator">275/65R18<span>32.1"</span></a></li><li><a href="./?size=285%2F60R18#calculator">285/60R18<span>31.5"</span></a></li><li><a href="./?size=285%2F65R18#calculator">285/65R18<span>32.6"</span></a></li></ul>
+    </section>
+<section class="chart-block" id="rim-19" aria-labelledby="rim-label-19">
+      <h3 class="rim-head" id="rim-label-19">19" rims</h3>
+      <ul class="chart-list"><li><a href="./?size=225%2F40R19#calculator">225/40R19<span>26.1"</span></a></li><li><a href="./?size=235%2F40R19#calculator">235/40R19<span>26.4"</span></a></li><li><a href="./?size=235%2F45R19#calculator">235/45R19<span>27.3"</span></a></li><li><a href="./?size=245%2F40R19#calculator">245/40R19<span>26.7"</span></a></li><li><a href="./?size=245%2F45R19#calculator">245/45R19<span>27.7"</span></a></li><li><a href="./?size=255%2F40R19#calculator">255/40R19<span>27.0"</span></a></li><li><a href="./?size=255%2F50R19#calculator">255/50R19<span>29.0"</span></a></li><li><a href="./?size=255%2F55R19#calculator">255/55R19<span>30.0"</span></a></li><li><a href="./?size=265%2F50R19#calculator">265/50R19<span>29.4"</span></a></li><li><a href="./?size=275%2F45R19#calculator">275/45R19<span>28.7"</span></a></li><li><a href="./?size=275%2F55R19#calculator">275/55R19<span>30.9"</span></a></li></ul>
+    </section>
+<section class="chart-block" id="rim-20" aria-labelledby="rim-label-20">
+      <h3 class="rim-head" id="rim-label-20">20" rims</h3>
+      <ul class="chart-list"><li><a href="./?size=245%2F40R20#calculator">245/40R20<span>27.7"</span></a></li><li><a href="./?size=245%2F45R20#calculator">245/45R20<span>28.7"</span></a></li><li><a href="./?size=245%2F50R20#calculator">245/50R20<span>29.6"</span></a></li><li><a href="./?size=255%2F45R20#calculator">255/45R20<span>29.0"</span></a></li><li><a href="./?size=255%2F50R20#calculator">255/50R20<span>30.0"</span></a></li><li><a href="./?size=255%2F55R20#calculator">255/55R20<span>31.0"</span></a></li><li><a href="./?size=265%2F50R20#calculator">265/50R20<span>30.4"</span></a></li><li><a href="./?size=275%2F45R20#calculator">275/45R20<span>29.7"</span></a></li><li><a href="./?size=275%2F50R20#calculator">275/50R20<span>30.8"</span></a></li><li><a href="./?size=275%2F55R20#calculator">275/55R20<span>31.9"</span></a></li><li><a href="./?size=275%2F60R20#calculator">275/60R20<span>33.0"</span></a></li><li><a href="./?size=285%2F50R20#calculator">285/50R20<span>31.2"</span></a></li><li><a href="./?size=285%2F55R20#calculator">285/55R20<span>32.3"</span></a></li><li><a href="./?size=305%2F55R20#calculator">305/55R20<span>33.2"</span></a></li><li><a href="./?size=33x12.50R20#calculator">33x12.50R20<span>33.0"</span></a></li><li><a href="./?size=35x12.50R20#calculator">35x12.50R20<span>35.0"</span></a></li></ul>
+    </section>
+<section class="chart-block" id="rim-21" aria-labelledby="rim-label-21">
+      <h3 class="rim-head" id="rim-label-21">21" rims</h3>
+      <ul class="chart-list"><li><a href="./?size=245%2F40R21#calculator">245/40R21<span>28.7"</span></a></li><li><a href="./?size=265%2F40R21#calculator">265/40R21<span>29.3"</span></a></li><li><a href="./?size=275%2F40R21#calculator">275/40R21<span>29.7"</span></a></li><li><a href="./?size=275%2F45R21#calculator">275/45R21<span>30.7"</span></a></li><li><a href="./?size=275%2F50R21#calculator">275/50R21<span>31.8"</span></a></li><li><a href="./?size=285%2F40R21#calculator">285/40R21<span>30.0"</span></a></li><li><a href="./?size=285%2F45R21#calculator">285/45R21<span>31.1"</span></a></li><li><a href="./?size=295%2F40R21#calculator">295/40R21<span>30.3"</span></a></li></ul>
+    </section>
+<section class="chart-block" id="rim-22" aria-labelledby="rim-label-22">
+      <h3 class="rim-head" id="rim-label-22">22" rims</h3>
+      <ul class="chart-list"><li><a href="./?size=265%2F35R22#calculator">265/35R22<span>29.3"</span></a></li><li><a href="./?size=265%2F40R22#calculator">265/40R22<span>30.3"</span></a></li><li><a href="./?size=275%2F40R22#calculator">275/40R22<span>30.7"</span></a></li><li><a href="./?size=275%2F45R22#calculator">275/45R22<span>31.7"</span></a></li><li><a href="./?size=285%2F35R22#calculator">285/35R22<span>29.9"</span></a></li><li><a href="./?size=285%2F45R22#calculator">285/45R22<span>32.1"</span></a></li><li><a href="./?size=305%2F35R22#calculator">305/35R22<span>30.4"</span></a></li><li><a href="./?size=305%2F40R22#calculator">305/40R22<span>31.6"</span></a></li><li><a href="./?size=305%2F45R22#calculator">305/45R22<span>32.8"</span></a></li><li><a href="./?size=33x12.50R22#calculator">33x12.50R22<span>33.0"</span></a></li><li><a href="./?size=35x12.50R22#calculator">35x12.50R22<span>35.0"</span></a></li></ul>
+    </section>
+<section class="chart-block" id="rim-22-5" aria-labelledby="rim-label-22-5">
+      <h3 class="rim-head" id="rim-label-22-5">22.5" commercial</h3>
+      <ul class="chart-list"><li><a href="./?size=245%2F70R22.5#calculator">245/70R22.5<span>36.0"</span></a></li><li><a href="./?size=255%2F70R22.5#calculator">255/70R22.5<span>36.6"</span></a></li><li><a href="./?size=275%2F70R22.5#calculator">275/70R22.5<span>37.7"</span></a></li><li><a href="./?size=275%2F80R22.5#calculator">275/80R22.5<span>39.8"</span></a></li><li><a href="./?size=295%2F75R22.5#calculator">295/75R22.5<span>39.9"</span></a></li><li><a href="./?size=315%2F80R22.5#calculator">315/80R22.5<span>42.3"</span></a></li><li><a href="./?size=385%2F65R22.5#calculator">385/65R22.5<span>42.2"</span></a></li><li><a href="./?size=11R22.5#calculator">11R22.5<span>41.5"</span></a></li></ul>
+    </section>
+<section class="chart-block" id="rim-23" aria-labelledby="rim-label-23">
+      <h3 class="rim-head" id="rim-label-23">23" rims</h3>
+      <ul class="chart-list"><li><a href="./?size=275%2F40R23#calculator">275/40R23<span>31.7"</span></a></li><li><a href="./?size=285%2F40R23#calculator">285/40R23<span>32.0"</span></a></li><li><a href="./?size=305%2F35R23#calculator">305/35R23<span>31.4"</span></a></li><li><a href="./?size=325%2F35R23#calculator">325/35R23<span>32.0"</span></a></li></ul>
+    </section>
+<section class="chart-block" id="rim-24" aria-labelledby="rim-label-24">
+      <h3 class="rim-head" id="rim-label-24">24" rims</h3>
+      <ul class="chart-list"><li><a href="./?size=275%2F35R24#calculator">275/35R24<span>31.6"</span></a></li><li><a href="./?size=295%2F30R24#calculator">295/30R24<span>31.0"</span></a></li><li><a href="./?size=295%2F35R24#calculator">295/35R24<span>32.1"</span></a></li><li><a href="./?size=305%2F35R24#calculator">305/35R24<span>32.4"</span></a></li><li><a href="./?size=35x12.50R24#calculator">35x12.50R24<span>35.0"</span></a></li></ul>
+    </section>
+    </section>
+    <section id="charts-by-diameter">
+      <h2>Tire size chart by diameter</h2>
+      <p>These groups collect catalog sizes whose calculated overall diameter falls near 28, 29, 30, 31, 32, 33, 34, 35, or 37 inches. A 265/70R17 is 31.6 inches and sits with the 31 inch group. A 33x12.50R15 is exactly 33 inches.</p>
+      <section class="chart-block" id="diameter-28" aria-labelledby="diameter-label-28">
+      <h3 class="rim-head" id="diameter-label-28">About 28" overall</h3>
+      <ul class="chart-list"><li><a href="./?size=225%2F60R17#calculator">225/60R17<span>27.6"</span></a></li><li><a href="./?size=245%2F45R19#calculator">245/45R19<span>27.7"</span></a></li><li><a href="./?size=215%2F75R15#calculator">215/75R15<span>27.7"</span></a></li><li><a href="./?size=245%2F40R20#calculator">245/40R20<span>27.7"</span></a></li><li><a href="./?size=225%2F55R18#calculator">225/55R18<span>27.7"</span></a></li><li><a href="./?size=235%2F60R17#calculator">235/60R17<span>28.1"</span></a></li><li><a href="./?size=235%2F55R18#calculator">235/55R18<span>28.2"</span></a></li><li><a href="./?size=225%2F70R16#calculator">225/70R16<span>28.4"</span></a></li><li><a href="./?size=225%2F65R17#calculator">225/65R17<span>28.5"</span></a></li></ul>
+    </section>
+<section class="chart-block" id="diameter-29" aria-labelledby="diameter-label-29">
+      <h3 class="rim-head" id="diameter-label-29">About 29" overall</h3>
+      <ul class="chart-list"><li><a href="./?size=225%2F60R18#calculator">225/60R18<span>28.6"</span></a></li><li><a href="./?size=245%2F45R20#calculator">245/45R20<span>28.7"</span></a></li><li><a href="./?size=245%2F40R21#calculator">245/40R21<span>28.7"</span></a></li><li><a href="./?size=275%2F45R19#calculator">275/45R19<span>28.7"</span></a></li><li><a href="./?size=235%2F75R15#calculator">235/75R15<span>28.9"</span></a></li><li><a href="./?size=235%2F70R16#calculator">235/70R16<span>29.0"</span></a></li><li><a href="./?size=235%2F65R17#calculator">235/65R17<span>29.0"</span></a></li><li><a href="./?size=255%2F45R20#calculator">255/45R20<span>29.0"</span></a></li><li><a href="./?size=255%2F50R19#calculator">255/50R19<span>29.0"</span></a></li><li><a href="./?size=255%2F55R18#calculator">255/55R18<span>29.0"</span></a></li><li><a href="./?size=235%2F60R18#calculator">235/60R18<span>29.1"</span></a></li><li><a href="./?size=225%2F75R16#calculator">225/75R16<span>29.3"</span></a></li><li><a href="./?size=265%2F35R22#calculator">265/35R22<span>29.3"</span></a></li><li><a href="./?size=265%2F40R21#calculator">265/40R21<span>29.3"</span></a></li><li><a href="./?size=265%2F50R19#calculator">265/50R19<span>29.4"</span></a></li><li><a href="./?size=245%2F70R16#calculator">245/70R16<span>29.5"</span></a></li><li><a href="./?size=245%2F65R17#calculator">245/65R17<span>29.5"</span></a></li><li><a href="./?size=245%2F60R18#calculator">245/60R18<span>29.6"</span></a></li></ul>
+    </section>
+<section class="chart-block" id="diameter-30" aria-labelledby="diameter-label-30">
+      <h3 class="rim-head" id="diameter-label-30">About 30" overall</h3>
+      <ul class="chart-list"><li><a href="./?size=245%2F50R20#calculator">245/50R20<span>29.6"</span></a></li><li><a href="./?size=275%2F40R21#calculator">275/40R21<span>29.7"</span></a></li><li><a href="./?size=275%2F45R20#calculator">275/45R20<span>29.7"</span></a></li><li><a href="./?size=285%2F35R22#calculator">285/35R22<span>29.9"</span></a></li><li><a href="./?size=285%2F40R21#calculator">285/40R21<span>30.0"</span></a></li><li><a href="./?size=30x9.50R15#calculator">30x9.50R15<span>30.0"</span></a></li><li><a href="./?size=255%2F50R20#calculator">255/50R20<span>30.0"</span></a></li><li><a href="./?size=255%2F55R19#calculator">255/55R19<span>30.0"</span></a></li><li><a href="./?size=255%2F65R17#calculator">255/65R17<span>30.1"</span></a></li><li><a href="./?size=295%2F40R21#calculator">295/40R21<span>30.3"</span></a></li><li><a href="./?size=265%2F40R22#calculator">265/40R22<span>30.3"</span></a></li><li><a href="./?size=305%2F35R22#calculator">305/35R22<span>30.4"</span></a></li><li><a href="./?size=265%2F50R20#calculator">265/50R20<span>30.4"</span></a></li><li><a href="./?size=245%2F75R16#calculator">245/75R16<span>30.5"</span></a></li><li><a href="./?size=245%2F70R17#calculator">245/70R17<span>30.5"</span></a></li><li><a href="./?size=265%2F60R18#calculator">265/60R18<span>30.5"</span></a></li><li><a href="./?size=265%2F65R17#calculator">265/65R17<span>30.6"</span></a></li></ul>
+    </section>
+<section class="chart-block" id="diameter-31" aria-labelledby="diameter-label-31">
+      <h3 class="rim-head" id="diameter-label-31">About 31" overall</h3>
+      <ul class="chart-list"><li><a href="./?size=265%2F70R16#calculator">265/70R16<span>30.6"</span></a></li><li><a href="./?size=275%2F40R22#calculator">275/40R22<span>30.7"</span></a></li><li><a href="./?size=275%2F45R21#calculator">275/45R21<span>30.7"</span></a></li><li><a href="./?size=275%2F50R20#calculator">275/50R20<span>30.8"</span></a></li><li><a href="./?size=275%2F55R19#calculator">275/55R19<span>30.9"</span></a></li><li><a href="./?size=295%2F30R24#calculator">295/30R24<span>31.0"</span></a></li><li><a href="./?size=275%2F60R18#calculator">275/60R18<span>31.0"</span></a></li><li><a href="./?size=31x10.50R15#calculator">31x10.50R15<span>31.0"</span></a></li><li><a href="./?size=255%2F55R20#calculator">255/55R20<span>31.0"</span></a></li><li><a href="./?size=275%2F65R17#calculator">275/65R17<span>31.1"</span></a></li><li><a href="./?size=285%2F45R21#calculator">285/45R21<span>31.1"</span></a></li><li><a href="./?size=285%2F50R20#calculator">285/50R20<span>31.2"</span></a></li><li><a href="./?size=305%2F35R23#calculator">305/35R23<span>31.4"</span></a></li><li><a href="./?size=285%2F60R18#calculator">285/60R18<span>31.5"</span></a></li><li><a href="./?size=265%2F65R18#calculator">265/65R18<span>31.6"</span></a></li><li><a href="./?size=275%2F35R24#calculator">275/35R24<span>31.6"</span></a></li><li><a href="./?size=265%2F70R17#calculator">265/70R17<span>31.6"</span></a></li><li><a href="./?size=305%2F40R22#calculator">305/40R22<span>31.6"</span></a></li><li><a href="./?size=265%2F75R16#calculator">265/75R16<span>31.6"</span></a></li><li><a href="./?size=275%2F40R23#calculator">275/40R23<span>31.7"</span></a></li></ul>
+    </section>
+<section class="chart-block" id="diameter-32" aria-labelledby="diameter-label-32">
+      <h3 class="rim-head" id="diameter-label-32">About 32" overall</h3>
+      <ul class="chart-list"><li><a href="./?size=275%2F45R22#calculator">275/45R22<span>31.7"</span></a></li><li><a href="./?size=275%2F50R21#calculator">275/50R21<span>31.8"</span></a></li><li><a href="./?size=275%2F55R20#calculator">275/55R20<span>31.9"</span></a></li><li><a href="./?size=325%2F35R23#calculator">325/35R23<span>32.0"</span></a></li><li><a href="./?size=285%2F40R23#calculator">285/40R23<span>32.0"</span></a></li><li><a href="./?size=32x11.50R15#calculator">32x11.50R15<span>32.0"</span></a></li><li><a href="./?size=275%2F65R18#calculator">275/65R18<span>32.1"</span></a></li><li><a href="./?size=285%2F45R22#calculator">285/45R22<span>32.1"</span></a></li><li><a href="./?size=295%2F35R24#calculator">295/35R24<span>32.1"</span></a></li><li><a href="./?size=275%2F70R17#calculator">275/70R17<span>32.2"</span></a></li><li><a href="./?size=285%2F55R20#calculator">285/55R20<span>32.3"</span></a></li><li><a href="./?size=305%2F35R24#calculator">305/35R24<span>32.4"</span></a></li><li><a href="./?size=285%2F65R18#calculator">285/65R18<span>32.6"</span></a></li></ul>
+    </section>
+<section class="chart-block" id="diameter-33" aria-labelledby="diameter-label-33">
+      <h3 class="rim-head" id="diameter-label-33">About 33" overall</h3>
+      <ul class="chart-list"><li><a href="./?size=285%2F70R17#calculator">285/70R17<span>32.7"</span></a></li><li><a href="./?size=305%2F45R22#calculator">305/45R22<span>32.8"</span></a></li><li><a href="./?size=285%2F75R16#calculator">285/75R16<span>32.8"</span></a></li><li><a href="./?size=275%2F60R20#calculator">275/60R20<span>33.0"</span></a></li><li><a href="./?size=33x12.50R15#calculator">33x12.50R15<span>33.0"</span></a></li><li><a href="./?size=33x12.50R20#calculator">33x12.50R20<span>33.0"</span></a></li><li><a href="./?size=33x12.50R22#calculator">33x12.50R22<span>33.0"</span></a></li><li><a href="./?size=305%2F55R20#calculator">305/55R20<span>33.2"</span></a></li></ul>
+    </section>
+<section class="chart-block" id="diameter-34" aria-labelledby="diameter-label-34">
+      <h3 class="rim-head" id="diameter-label-34">About 34" overall</h3>
+      <ul class="chart-list"><li><a href="./?size=34x10.50R17#calculator">34x10.50R17<span>34.0"</span></a></li></ul>
+    </section>
+<section class="chart-block" id="diameter-35" aria-labelledby="diameter-label-35">
+      <h3 class="rim-head" id="diameter-label-35">About 35" overall</h3>
+      <ul class="chart-list"><li><a href="./?size=35x12.50R20#calculator">35x12.50R20<span>35.0"</span></a></li><li><a href="./?size=35x12.50R22#calculator">35x12.50R22<span>35.0"</span></a></li><li><a href="./?size=35x12.50R24#calculator">35x12.50R24<span>35.0"</span></a></li></ul>
+    </section>
+<section class="chart-block" id="diameter-37" aria-labelledby="diameter-label-37">
+      <h3 class="rim-head" id="diameter-label-37">About 37" overall</h3>
+      <ul class="chart-list"><li><a href="./?size=255%2F70R22.5#calculator">255/70R22.5<span>36.6"</span></a></li><li><a href="./?size=275%2F70R22.5#calculator">275/70R22.5<span>37.7"</span></a></li></ul>
+    </section>
+    </section>
+    <!-- CHARTS:END -->
+
+    <div class="ad-slot" data-ad-slot="before-faq">Advertisement</div>
+
+    <section id="faq" class="prose">
+      <h2>Frequently asked questions</h2>
+      <h3>How do I calculate tire diameter?</h3>
+      <p>For a metric size, overall diameter in inches equals the rim diameter plus two sidewalls. Sidewall height in millimetres is width times aspect ratio divided by 100, then converted with 25.4 millimetres per inch. A 265/70R17 has a 185.5 mm sidewall and a 31.6 inch overall diameter.</p>
+      <h3>What does a size like 265/70R17 mean?</h3>
+      <p>265 is the section width in millimetres, 70 means the sidewall is 70 percent of that width, R means radial, and 17 is the rim diameter in inches.</p>
+      <h3>How do I read a flotation size such as 33x12.50R15?</h3>
+      <p>33 is the overall diameter in inches, 12.50 is the section width in inches, R means radial, and 15 is the rim diameter in inches. The sidewall is half of 33 minus 15, which is 9 inches.</p>
+      <h3>Does a P or LT prefix change the diameter?</h3>
+      <p>No. P225/65R17 and 225/65R17 calculate to the same diameter. LT marks a light-truck carcass and load rating, not a different size. Still match the load index and do not mix LT and passenger tires on the same axle.</p>
+      <h3>How much does a new tire size change the speedometer?</h3>
+      <p>Actual speed equals indicated speed times the new diameter divided by the original diameter. A taller tire makes the car go faster than the speedometer shows. At an indicated 60 mph, a 3 percent taller tire is traveling about 61.8 mph.</p>
+      <h3>What is the 3 percent tire diameter rule?</h3>
+      <p>Shops often suggest keeping a replacement within about 3 percent of the original overall diameter so speedometer error and clearance stay small. It is a guideline, not a promise that the tire will fit or carry the same load.</p>
+    </section>
+
+    <section id="privacy" class="prose">
+      <h2>Privacy</h2>
+      <p>Tire Size Calculator runs in your browser. Sizes you type stay on this page and are not sent to a server we operate. The address bar updates so you can share a result. A future ad unit may set cookies under Google’s policy once AdSense is added. This site does not sell personal information.</p>
+    </section>
+
+    <section id="terms" class="prose">
+      <h2>Terms</h2>
+      <p>The figures are nominal sizes from the printed tire code, for comparison and education. They are not a substitute for the vehicle placard, the tire maker’s load and speed tables, or a fitter checking clearance. You are responsible for confirming that a tire is safe on your vehicle before you drive on it. David F. publishes this site as TireSizeCalculator.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>© TireSizeCalculator. Published by David F.</p>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#privacy">Privacy</a>
+        <a href="#terms">Terms</a>
+        <a href="#calculator">Calculator</a>
+      </nav>
+    </div>
+  </footer>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
