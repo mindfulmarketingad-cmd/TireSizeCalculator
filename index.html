@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tire Size Calculator — Diameter, Sidewall, Width and Comparison</title>
+  <meta name="description" content="Free tire size calculator: enter any metric or standard tire size to get diameter, sidewall height, width, circumference and revs per mile, then compare two sizes visually.">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#calculator">Skip to calculator</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="./">Tire Size Calculator<small>Free diameter and comparison tool</small></a>
+    </div>
+  </header>
+  <main class="page">
+    <div class="hero">
+      <h1>Tire Size Calculator</h1>
+      <p class="answer">Enter your tire dimensions below to calculate overall diameter, sidewall height, and circumference, and compare different sizes visually.</p>
+    </div>
+
+    <form id="calc-form" class="card" action="./" method="get">
+      <div id="calculator" class="tabs" role="tablist" aria-label="Calculator mode">
+        <button type="button" id="tab-calc" role="tab" aria-controls="panel-calc" aria-selected="true">Calculator</button>
+        <button type="button" id="tab-compare" role="tab" aria-controls="panel-compare" aria-selected="false" tabindex="-1">Compare</button>
+      </div>
+
+      <div id="size-panels">
+      <div id="panel-calc" role="tabpanel" aria-labelledby="tab-calc">
+        <fieldset>
+          <legend class="group-title">Current size</legend>
+          <label for="size">Tire size</label>
+          <input id="size" name="size" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="265/70R17" aria-describedby="size-hint">
+          <p id="size-hint" class="hint">Examples: 265/70R17, P225/65R17, LT265/75R16, 33x12.50R15</p>
+          <div class="field-row three">
+            <div>
+              <label for="width">Width (mm)</label>
+              <select id="width" name="width"></select>
+            </div>
+            <div>
+              <label for="aspect">Aspect ratio</label>
+              <select id="aspect" name="aspect"></select>
+            </div>
+            <div>
+              <label for="rim">Rim diameter</label>
+              <select id="rim" name="rim"></select>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <div id="panel-compare" class="panel" role="tabpanel" aria-labelledby="tab-compare" hidden>
+        <fieldset>
+          <legend class="group-title">New size</legend>
+          <label for="new-size">New tire size</label>
+          <input id="new-size" name="new" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="275/70R17">
+          <div class="field-row three">
+            <div>
+              <label for="new-width">Width (mm)</label>
+              <select id="new-width"></select>
+            </div>
+            <div>
+              <label for="new-aspect">Aspect ratio</label>
+              <select id="new-aspect"></select>
+            </div>
+            <div>
+              <label for="new-rim">Rim diameter</label>
+              <select id="new-rim"></select>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+      </div>
+
+      <button class="calculate" type="submit">Calculate</button>
+      <div id="results" class="results" aria-live="polite"></div>
+      <div id="visual" class="visual"></div>
+      <div class="shop-slot" data-affiliate-slot="shop-this-size">
+        <p class="eyebrow">Affiliate placeholder</p>
+        <button type="button" id="shop-label" disabled>Shop this size</button>
+        <p>No retailer link yet. This slot is reserved for a future “shop this size” button.</p>
+      </div>
+    </form>
+
+    <div id="quick-sizes" class="quick" aria-label="Popular tire sizes"></div>
+  </main>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
