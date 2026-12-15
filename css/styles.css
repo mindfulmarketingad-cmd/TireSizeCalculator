@@ -266,6 +266,58 @@ th { font-size: 0.82rem; color: var(--muted); font-weight: 700; }
   cursor: pointer;
 }
 
+.prose {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+.prose h2 {
+  font-size: 1.45rem;
+  line-height: 1.25;
+  margin: 1.4em 0 0.4em;
+}
+.prose section:first-child h2 { margin-top: 0; }
+.prose h3 {
+  font-size: 1.1rem;
+  margin: 1.1em 0 0.3em;
+}
+.prose p, .prose li { color: var(--ink); }
+.prose ol, .prose ul { padding-left: 1.2rem; }
+.chart-block { margin: 18px 0; }
+.rim-head {
+  background: var(--blue);
+  color: #fff;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px 10px 0 0;
+  font-size: 1.05rem;
+}
+.chart-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+}
+.chart-list a {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  text-decoration: none;
+  border-top: 1px solid var(--line);
+  color: var(--blue-dark);
+  font-weight: 650;
+}
+.chart-list li:first-child a { border-top: 0; }
+.chart-list a span { color: var(--ink); font-weight: 700; }
+.wheel-jump { margin: 12px 0 16px; }
+.wheel-jump select { max-width: 280px; }
+
 .ad-slot {
   min-height: 100px;
   margin: 16px 0;
