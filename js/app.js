@@ -65,6 +65,15 @@ wireSelects(els.newWidth, els.newAspect, els.newRim, els.newSize);
 
 render({ scroll: false });
 
+const wheelJump = document.getElementById("wheel-jump");
+if (wheelJump) {
+  wheelJump.addEventListener("change", () => {
+    if (!wheelJump.value) return;
+    const target = document.querySelector(wheelJump.value);
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+
 function fillSelect(select, values, unit) {
   const blank = document.createElement("option");
   blank.value = "";
