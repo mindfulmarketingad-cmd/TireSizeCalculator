@@ -170,7 +170,13 @@ legend.group-title {
 }
 .calculate:hover { background: var(--green-hover); }
 
-.results { margin-top: 14px; }
+.results {
+  margin-top: 14px;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.card, .visual { max-width: 100%; min-width: 0; }
+.results table { width: 100%; }
 .results h2 {
   font-size: 1.2rem;
   margin: 0 0 8px;
@@ -218,7 +224,7 @@ th { font-size: 0.82rem; color: var(--muted); font-weight: 700; }
   padding: 8px;
   overflow-x: auto;
 }
-.visual svg { display: block; margin: 0 auto; }
+.visual svg { display: block; width: 100%; height: auto; margin: 0 auto; }
 
 .shop-slot {
   margin-top: 12px;
@@ -357,6 +363,37 @@ th { font-size: 0.82rem; color: var(--muted); font-weight: 700; }
   min-height: 44px;
   display: inline-flex;
   align-items: center;
+}
+
+@media (max-width: 759px) {
+  .compare-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .compare-table tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .compare-table th,
+  .compare-table td { border: 0; padding: 0; }
+  .compare-table th[scope="row"] { grid-column: 1 / -1; }
+  .compare-table td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
 }
 
 @media (min-width: 760px) {

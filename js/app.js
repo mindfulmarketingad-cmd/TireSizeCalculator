@@ -200,7 +200,7 @@ function comparisonHtml(current, next, cmp) {
     ${nominalNote(current)}${nominalNote(next)}
     <p class="flag ${flagClass}">${flagText}</p>
     <p class="speedo">When the speedometer reads 60 mph, the actual speed is <strong>${cmp.speedometerAt60.toFixed(1)} mph</strong>.</p>
-    <table>
+    <table class="compare-table">
       <caption class="hint">Difference is new size minus current size.</caption>
       <thead>
         <tr>
@@ -231,10 +231,10 @@ function cmpRow(label, a, b, delta, unit) {
   const fmt = (n) => (unit ? n.toFixed(digits) : String(Math.round(n)));
   return `<tr>
     <th scope="row">${label}</th>
-    <td>${fmt(a)}${unit}</td>
-    <td>${fmt(b)}${unit}</td>
-    <td>${signed(delta.diff, digits)}${unit}</td>
-    <td>${signed(delta.pct, 1)}%</td>
+    <td data-label="Current">${fmt(a)}${unit}</td>
+    <td data-label="New">${fmt(b)}${unit}</td>
+    <td data-label="Difference">${signed(delta.diff, digits)}${unit}</td>
+    <td data-label="%">${signed(delta.pct, 1)}%</td>
   </tr>`;
 }
 
